@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products API Interface</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Products API</h1>
+            <p class="subtitle">Interactive API Testing Interface</p>
+        </header>
+
+        <!-- API Base URL Configuration -->
+        <div class="config-section">
+            <label for="baseUrl">API Base URL:</label>
+            <input type="text" id="baseUrl" value="https://localhost:7228" placeholder="Enter API base URL">
+        </div>
+
+        <!-- GET All Products -->
+        <div class="endpoint-card">
+            <div class="endpoint-header get">
+                <span class="method">GET</span>
+                <span class="path">/api/Products</span>
+            </div>
+            <div class="endpoint-body">
+                <button class="btn btn-get" onclick="getAllProducts()">Send Request</button>
+                <div id="getAllResponse" class="response-container"></div>
+            </div>
+        </div>
+
+        <!-- POST Create Product -->
+        <div class="endpoint-card">
+            <div class="endpoint-header post">
+                <span class="method">POST</span>
+                <span class="path">/api/Products</span>
+            </div>
+            <div class="endpoint-body">
+                <div class="form-group">
+                    <label>SKU:</label>
+                    <input type="text" id="postSku" placeholder="Enter SKU">
+                </div>
+                <div class="form-group">
+                    <label>Product Name:</label>
+                    <input type="text" id="postName" placeholder="Enter product name">
+                </div>
+                <div class="form-group">
+                    <label>Price:</label>
+                    <input type="number" id="postPrice" placeholder="Enter price" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Description:</label>
+                    <textarea id="postDescription" placeholder="Enter description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Category ID:</label>
+                    <input type="number" id="postCategoryId" placeholder="Enter category ID (e.g., 1)">
+                </div>
+                <div class="form-group">
+                    <label>Is Available:</label>
+                    <select id="postIsAvailable">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+                <button class="btn btn-post" onclick="createProduct()">Create Product</button>
+                <div id="postResponse" class="response-container"></div>
+            </div>
+        </div>
+
+        <!-- GET Product by ID -->
+        <div class="endpoint-card">
+            <div class="endpoint-header get">
+                <span class="method">GET</span>
+                <span class="path">/api/Products/{id}</span>
+            </div>
+            <div class="endpoint-body">
+                <div class="form-group">
+                    <label>Product ID:</label>
+                    <input type="text" id="getById" placeholder="Enter product ID">
+                </div>
+                <button class="btn btn-get" onclick="getProductById()">Get Product</button>
+                <div id="getByIdResponse" class="response-container"></div>
+            </div>
+        </div>
+
+        <!-- PUT Update Product -->
+        <div class="endpoint-card">
+            <div class="endpoint-header put">
+                <span class="method">PUT</span>
+                <span class="path">/api/Products/{id}</span>
+            </div>
+            <div class="endpoint-body">
+                <div class="form-group">
+                    <label>Product ID:</label>
+                    <input type="number" id="putId" placeholder="Enter product ID">
+                </div>
+                <div class="form-group">
+                    <label>SKU:</label>
+                    <input type="text" id="putSku" placeholder="Enter SKU">
+                </div>
+                <div class="form-group">
+                    <label>Product Name:</label>
+                    <input type="text" id="putName" placeholder="Enter product name">
+                </div>
+                <div class="form-group">
+                    <label>Price:</label>
+                    <input type="number" id="putPrice" placeholder="Enter price" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Description:</label>
+                    <textarea id="putDescription" placeholder="Enter description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Category ID:</label>
+                    <input type="number" id="putCategoryId" placeholder="Enter category ID (e.g., 1)">
+                </div>
+                <div class="form-group">
+                    <label>Is Available:</label>
+                    <select id="putIsAvailable">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+                <button class="btn btn-put" onclick="updateProduct()">Update Product</button>
+                <div id="putResponse" class="response-container"></div>
+            </div>
+        </div>
+
+        <!-- DELETE Product -->
+        <div class="endpoint-card">
+            <div class="endpoint-header delete">
+                <span class="method">DELETE</span>
+                <span class="path">/api/Products/{id}</span>
+            </div>
+            <div class="endpoint-body">
+                <div class="form-group">
+                    <label>Product ID:</label>
+                    <input type="text" id="deleteId" placeholder="Enter product ID">
+                </div>
+                <button class="btn btn-delete" onclick="deleteProduct()">Delete Product</button>
+                <div id="deleteResponse" class="response-container"></div>
+            </div>
+        </div>
+
+        <!-- POST Delete Product (Alternative) -->
+        <div class="endpoint-card">
+            <div class="endpoint-header post">
+                <span class="method">POST</span>
+                <span class="path">/api/Products/Delete</span>
+            </div>
+            <div class="endpoint-body">
+                <div class="form-group">
+                    <label>Product ID:</label>
+                    <input type="text" id="postDeleteId" placeholder="Enter product ID">
+                </div>
+                <button class="btn btn-post" onclick="postDeleteProduct()">Delete Product (POST)</button>
+                <div id="postDeleteResponse" class="response-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
